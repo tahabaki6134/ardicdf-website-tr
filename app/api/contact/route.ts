@@ -9,6 +9,7 @@ import {
 } from "@/lib/enquiry";
 import { getIndustry } from "@/lib/industries";
 import { getProject, MAX_SELECTED_PROJECTS, parseSelectedProjects } from "@/lib/projects";
+import { manufacturingOrigins } from "@/lib/manufacturing-site";
 
 const clean = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 const escapeHtml = (value: string) =>
@@ -148,7 +149,10 @@ export async function POST(request: Request) {
     "Selected portfolio examples",
     selected.length
       ? selected
-          .map((id) => getProject(id)!.title + (id === "farmasi-boss-trip" ? " — https://ardicdf.com.tr/works/" : " — https://www.ardicdf.com/works/") + id)
+          .map(id => {
+            const origin = id === "farmasi-boss-trip" ? manufacturingOrigins.tr : manufacturingOrigins.en;
+            return `${getProject(id)!.title} — ${origin}/works/${id}`;
+          })
           .join("\n")
       : "None selected"
   ]);

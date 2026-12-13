@@ -43,7 +43,7 @@ test("enquiry attachments reach only the team notification", async t => {
   assert.equal(emails.length, 2);
   assert.equal(emails[0].to, "team@example.com");
   assert.match(emails[0].text, /FARMASI · Boss Trip etkinlik koleksiyonu/);
-  assert.match(emails[0].text, /https:\/\/ardicdf\.com\.tr\/works\/farmasi-boss-trip/);
+  assert.match(emails[0].text, /https:\/\/www\.ardicdf\.com\.tr\/works\/farmasi-boss-trip/);
   assert.deepEqual(emails[0].attachments, [pdf]);
   assert.equal(emails[1].to, "client@example.com");
   assert.equal(emails[1].attachments, undefined);
