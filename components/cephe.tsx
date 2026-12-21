@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { cephe, sartname, metraj, kolon, kalemler, teklif, whatsapp } from "@/lib/cephe";
+import { cephe, sartname, kolon, kalemler, teklif, whatsapp } from "@/lib/cephe";
 import { siteUrl } from "@/lib/seo";
 
 export function CepheNav({ path, name }: { path: string; name: string }) {
@@ -45,11 +45,10 @@ export function CepheFeature() {
     <div>
       <p className="eyebrow">Mimari detay · Ataşehir atölyesi</p>
       <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl"><Link href={cephe}>Dış cephe dekoratif elemanları</Link></h2>
-      <p className="mt-3 max-w-2xl leading-7 text-ink/75">Selçuklu motifli taçkapıdan saçak altı rölyef bordürüne, oval söveden şaşırtmalı köşe taşına kadar cephe elemanlarını projenizin ölçülerine göre hazırlıyoruz.</p>
+      <p className="mt-3 max-w-2xl leading-7 text-ink/75">Selçuklu motifli taçkapıları, saçak altı rölyef bordürlerini ve kat arası motif panellerini projenize göre üretiyoruz.</p>
       <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-        <Link className="text-link" href={cephe}>8 imalat kalemini inceleyin →</Link>
+        <Link className="text-link" href={cephe}>Cephe imalatlarını inceleyin →</Link>
         <Link className="text-link" href={sartname}>Teknik şartname rehberi</Link>
-        <Link className="text-link" href={metraj}>Söve metrajı hesaplayın</Link>
       </div>
     </div>
   </section>;
@@ -58,7 +57,7 @@ export function CepheFeature() {
 export function CepheContact() {
   return <section className="mt-12 border-t-2 border-bronze bg-white/60 p-6 md:p-10 print:hidden">
     <h2 className="font-display text-3xl leading-tight md:text-4xl">Cephe paftanız üzerinden teklif hazırlayalım</h2>
-    <p className="mt-4 max-w-3xl leading-8">Bir görünüş, bir kesit ve uygulama iliyle başlayabiliriz. Varsa metrajı, teslim tarihini ve montaj talebinizi ekleyin. Numune, imalat, sevkiyat ve montajı ayrı kalemlerde değerlendirelim.</p>
+    <p className="mt-4 max-w-3xl leading-8">Çiziminizi veya bir referans fotoğrafını gönderin. Uygulama yerini ve teslim tarihini de paylaşırsanız numune, imalat ve montaj kapsamını birlikte netleştirebiliriz.</p>
     <div className="mt-6 flex flex-wrap gap-3">
       <a className="button-primary" href={teklif()}>Pafta veya fotoğraf gönder →</a>
       <a className="button-secondary" href={whatsapp("Merhaba Ardıç, dış cephe dekoratif elemanları için projemi ve ölçüleri paylaşmak istiyorum.")}>WhatsApp’tan yaz</a>

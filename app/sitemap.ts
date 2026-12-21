@@ -3,7 +3,7 @@ import { manufacturingLanguage as lang } from "@/lib/manufacturing-site";
 import type { MetadataRoute } from "next";
 import { portfolioCategories } from "@/lib/content";
 import { servicePages } from "@/lib/service-pages";
-import { cephe, sartname, metraj } from "@/lib/cephe";
+import { cephe, sartname } from "@/lib/cephe";
 import { siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [
-    ...[cephe, sartname, metraj].map(path => ({
+    ...[cephe, sartname].map(path => ({
       url: siteUrl + path, lastModified: "2026-12-21", changeFrequency: "monthly" as const, priority: path === cephe ? 0.95 : 0.85
     })),
     { url: `${siteUrl}/works/farmasi-boss-trip`, lastModified: "2026-09-19", changeFrequency: "monthly" as const, priority: 0.85 },
