@@ -2,9 +2,9 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./lib/**/*.{js,ts,jsx,tsx,mdx}"
+    "./studio/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./studio/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./studio/lib/**/*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
     extend: {
