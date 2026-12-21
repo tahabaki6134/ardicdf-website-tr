@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 
 const navigation = [
   { href: "/services", label: "İmalat" },
+  { href: "/dis-cephe-dekoratif-elemanlari", label: "Dış cephe" },
   { href: "/karsilastir", label: "Karşılaştır" },
   { href: "/works", label: "Projeler" },
   { href: "/fabrication", label: "Atölye" },
@@ -69,7 +70,7 @@ export function Header() {
             <span className="mt-1 block text-[10px] text-ink/70 md:text-xs">Design & Fabrication</span>
           </span>
         </Link>
-        <nav aria-label="Ana menü" className="hidden items-center gap-6 xl:flex">
+        <nav aria-label="Ana menü" className="hidden items-center gap-4 xl:flex">
           {links()}
         </nav>
         <div className="flex items-center gap-2 md:gap-3">

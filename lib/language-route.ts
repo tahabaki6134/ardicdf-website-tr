@@ -3,6 +3,7 @@ import { manufacturingOrigins } from "./manufacturing-site";
 import { showcase } from "./site-showcase";
 
 export function languageRoute(pathname: string, lang: Language) {
+  if (lang === "tr" && pathname.startsWith("/dis-cephe-dekoratif-elemanlari")) return manufacturingOrigins.en + "/en/industries/hospitality-architectural-decor";
   const other = lang === "en" ? "tr" : "en";
   const method = manufacturingMethods.find(item => methodPath(item, lang) === pathname);
   let path = method ? methodPath(method, other) : pathname;

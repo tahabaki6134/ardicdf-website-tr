@@ -31,6 +31,9 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link className="text-porcelain/75 hover:text-bronze" href="/dis-cephe-dekoratif-elemanlari">Dış cephe imalatı</Link>
+            <Link className="text-porcelain/75 hover:text-bronze" href="/dis-cephe-dekoratif-elemanlari/teknik-sartname">Cephe teknik şartname rehberi</Link>
+            <Link className="text-porcelain/75 hover:text-bronze" href="/dis-cephe-dekoratif-elemanlari/sove-metraj-hesaplama">Söve metrajı hesaplama</Link>
             <a href="https://www.ardicdf.com/en" className="text-porcelain/75 hover:text-bronze">English website</a>
             <Link href="/privacy" className="text-porcelain/55 transition hover:text-bronze">
               Gizlilik Politikası

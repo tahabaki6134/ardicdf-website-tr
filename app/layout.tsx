@@ -82,6 +82,7 @@ const structuredData = {
 export const metadata: Metadata = {
   robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } :
     { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
+  verification: { google: "E_h6eoc3K6qPGbCU56onVkMTbJ2bcIc-a3-KgWD54xU" },
   metadataBase: new URL(siteUrl),
   title: {
     default: `${brand.name} | ${brand.tagline}`,

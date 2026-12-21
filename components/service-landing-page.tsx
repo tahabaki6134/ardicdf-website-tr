@@ -1,3 +1,4 @@
+import { CepheFeature } from "@/components/cephe";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { ServicePage } from "@/lib/service-pages";
@@ -125,6 +126,7 @@ export function ServiceLandingPage({ service }: { service: ServicePage }) {
         </div>
       </section>
 
+      {["rolyef-ve-mimari-dekor", "cnc-strafor-isleme", "eps-xps-cnc-isleme"].includes(service.slug) && <CepheFeature />}
       <section className="bg-ink px-5 py-20 text-porcelain md:px-8 md:py-24">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>

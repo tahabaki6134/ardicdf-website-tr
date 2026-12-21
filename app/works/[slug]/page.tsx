@@ -20,8 +20,8 @@ const relatedServiceLinks: Record<string, { href: string; label: string }[]> = {
   "safari-experiences": [{ href: "/tema-park-dekor-uretimi", label: "Tema park dekor üretimi" }],
   "sculptures-characters": [{ href: "/strafor-heykel-uretimi", label: "Strafor heykel üretimi" }, { href: "/polyester-heykel-uretimi", label: "Polyester heykel üretimi" }],
   "artificial-rock-organic-forms": [{ href: "/yapay-kaya-uretimi", label: "Yapay kaya üretimi" }],
-  "historical-thematic-environments": [{ href: "/rolyef-ve-mimari-dekor", label: "Rölyef ve mimari dekor" }, { href: "/tematik-dekorasyon", label: "Tematik dekorasyon" }],
-  "cnc-manufacturing-processes": [{ href: "/cnc-strafor-isleme", label: "CNC strafor işleme" }, { href: "/eps-xps-cnc-isleme", label: "EPS ve XPS CNC işleme" }],
+  "historical-thematic-environments": [{ href: "/dis-cephe-dekoratif-elemanlari", label: "Dekoratif dış cephe imalatı" }, { href: "/rolyef-ve-mimari-dekor", label: "Rölyef ve mimari dekor" }, { href: "/tematik-dekorasyon", label: "Tematik dekorasyon" }],
+  "cnc-manufacturing-processes": [{ href: "/dis-cephe-dekoratif-elemanlari", label: "Dekoratif dış cephe imalatı" }, { href: "/cnc-strafor-isleme", label: "CNC strafor işleme" }, { href: "/eps-xps-cnc-isleme", label: "EPS ve XPS CNC işleme" }],
   "molds-composite-production": [{ href: "/polyester-heykel-uretimi", label: "Polyester heykel üretimi" }, { href: "/maket-ve-prototip-uretimi", label: "Maket ve prototip üretimi" }],
   "commercial-brand-installations": [{ href: "/avm-ve-ticari-mekan-dekorasyonu", label: "AVM ve ticari mekan dekorasyonu" }, { href: "/sahne-fuar-ve-etkinlik-dekoru", label: "Sahne, fuar ve etkinlik dekoru" }]
 };

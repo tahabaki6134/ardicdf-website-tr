@@ -1,3 +1,4 @@
+import { CepheFeature } from "@/components/cephe";
 import Image from "next/image";
 import Link from "next/link";
 import { comparisonFields, fieldNames, manufacturingMethods, methodPath, comparePath, type Language, type ManufacturingMethod } from "@/lib/manufacturing";
@@ -72,6 +73,7 @@ export function ManufacturingHome({ lang }: { lang: Language }) {
         </figure>
       </Link>
     </section>
+    {tr && <CepheFeature />}
     <section id="methods" className="page-shell border-y border-ink/15">
       <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">{tr ? "8 imalat yöntemi" : "8 manufacturing methods"}</p><h2 className="mt-3 font-display text-3xl md:text-5xl">{tr ? "Projenize uygun malzeme." : "The material for your idea."}</h2></div><Link href={comparePath(lang)} className="text-link">{tr ? "Maliyet ve performansı karşılaştır" : "Compare cost & performance"} →</Link></div>
       <MethodGrid lang={lang} compact /><p className="mt-6 max-w-3xl text-sm leading-6 text-ink/65">{tr ? "Maliyet seviyeleri genel yönlendirmedir. Ölçü, adet, son yüzey ve montaj kapsamına göre teklif hazırlıyoruz." : "Cost levels are a guide. Your dimensions, quantity, finish and installation scope determine the quotation."}</p>
@@ -91,7 +93,7 @@ export function ManufacturingHome({ lang }: { lang: Language }) {
 
 export function ManufacturingIndex({ lang }: { lang: Language }) {
   const tr = lang === "tr";
-  return <main><section className="page-shell"><p className="eyebrow">{tr ? "İmalat rehberi" : "Manufacturing guide"}</p><h1 className="mt-4 max-w-4xl font-display text-5xl leading-tight md:text-6xl">{tr ? "İmalat yöntemlerini keşfedin." : "Explore the manufacturing methods."}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-ink/75">{tr ? "Her malzemenin güçlü yanı ve sınırı farklı. Maliyet, detay, dayanım ve son yüzeyi inceleyerek projeniz için seçenekleri daraltın." : "Every material has strengths and limits. Use cost, detail, durability and the delivered surface to narrow down the options for your project."}</p><div className="mt-6 flex flex-wrap gap-3"><Link href={comparePath(lang)} className="button-primary">{tr ? "İki yöntemi karşılaştır" : "Compare two methods"}</Link><Link href="https://www.ardicdf.com/tr/contact#brief" className="button-secondary">{tr ? "Seçim için destek al" : "Ask for guidance"}</Link></div><MethodGrid lang={lang} /><CostContext lang={lang} /></section><MethodApplications lang={lang} /></main>;
+  return <main><section className="page-shell"><p className="eyebrow">{tr ? "İmalat rehberi" : "Manufacturing guide"}</p><h1 className="mt-4 max-w-4xl font-display text-5xl leading-tight md:text-6xl">{tr ? "İmalat yöntemlerini keşfedin." : "Explore the manufacturing methods."}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-ink/75">{tr ? "Her malzemenin güçlü yanı ve sınırı farklı. Maliyet, detay, dayanım ve son yüzeyi inceleyerek projeniz için seçenekleri daraltın." : "Every material has strengths and limits. Use cost, detail, durability and the delivered surface to narrow down the options for your project."}</p><div className="mt-6 flex flex-wrap gap-3"><Link href={comparePath(lang)} className="button-primary">{tr ? "İki yöntemi karşılaştır" : "Compare two methods"}</Link><Link href="https://www.ardicdf.com/tr/contact#brief" className="button-secondary">{tr ? "Seçim için destek al" : "Ask for guidance"}</Link></div><MethodGrid lang={lang} /><CostContext lang={lang} /></section>{tr && <CepheFeature />}<MethodApplications lang={lang} /></main>;
 }
 
 export function ManufacturingDetail({ method, lang }: { method: ManufacturingMethod; lang: Language }) {
@@ -112,6 +114,7 @@ export function ManufacturingDetail({ method, lang }: { method: ManufacturingMet
       <div className="flex flex-col justify-end gap-3"><Link href={`https://www.ardicdf.com/tr/contact?method=${method.id}#brief`} className="button-primary">{tr ? "Bu yöntemle teklif iste" : "Request a quote for this method"}</Link><Link href={`${comparePath(lang)}?left=${method.id}&right=${method.id === "glass" ? "carbon" : "glass"}`} className="button-secondary">{tr ? "Başka yöntemle karşılaştır" : "Compare another method"}</Link></div>
     </section>
     <section className="mt-8"><MethodVisual id={method.id} lang={lang} detail /></section>
+    {tr && ["foam", "tooling"].includes(method.id) && <CepheFeature />}
     {copy.processes && <section className="border-b border-ink/15 py-10">
       <h2 className="font-display text-3xl">{tr ? "Karbon fiberde kullandığımız yöntemler" : "Our carbon fiber manufacturing processes"}</h2>
       <p className="mt-4 max-w-4xl leading-8 text-ink/75">{tr ? "Elle serme vakumsuz tamamlanabilir veya vakum torbalamayla desteklenebilir. İnfüzyonda ise reçine, başta kuru serilmiş elyafa vakum altında girer. Seçimi parçanın ihtiyacına göre yaparız." : "Hand layup can be completed without vacuum or followed by vacuum bagging. With infusion, resin enters initially dry reinforcement under vacuum. We choose according to the part's requirements."}</p>

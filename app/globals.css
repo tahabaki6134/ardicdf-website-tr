@@ -96,3 +96,13 @@ body:has(.selection-bar, #brief:focus-within, #mobile-navigation) .quick-contact
   body:has(input:focus, select:focus, textarea:focus) .quick-contact { display:none; }
 }
 @media print { .quick-contact { display:none; } }
+
+.cephe-page { padding-top:2rem; overflow-wrap:anywhere; }
+.cephe-page h1, .cephe-page h2, .cephe-page h3 { text-wrap:balance; }
+@media print {
+  body > header, body > footer { display:none; }
+  .cephe-page { max-width:none; padding:0; }
+  .cephe-page section[id] { break-inside:avoid; }
+  .cephe-page h2, .cephe-page h3 { break-after:avoid; }
+  .cephe-page p, .cephe-page li { line-height:1.45; }
+}
