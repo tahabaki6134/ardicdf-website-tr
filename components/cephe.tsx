@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { cephe, sartname, metraj, kemer, kalemler, teklif, whatsapp } from "@/lib/cephe";
+import { cephe, sartname, metraj, kolon, kalemler, teklif, whatsapp } from "@/lib/cephe";
 import { siteUrl } from "@/lib/seo";
 
 export function CepheNav({ path, name }: { path: string; name: string }) {
@@ -15,7 +15,7 @@ export function CepheNav({ path, name }: { path: string; name: string }) {
     ...(home ? [{
       "@type": "Service", "@id": url + "#service", name, url,
       serviceType: "Proje ölçüsünde dekoratif dış cephe imalatı", areaServed: "Türkiye",
-      provider: { "@id": siteUrl + "/#organization" }, image: siteUrl + kemer,
+      provider: { "@id": siteUrl + "/#organization" }, image: siteUrl + kolon,
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Cephe imalat kalemleri",
         itemListElement: kalemler.map(item => ({ "@type": "Offer", itemOffered: {
           "@type": "Service", name: item.title, url: url + "#" + item.anchor,
@@ -40,7 +40,7 @@ export function CepheNav({ path, name }: { path: string; name: string }) {
 export function CepheFeature() {
   return <section className="mx-auto my-8 grid max-w-7xl items-center gap-6 border-y border-ink/20 px-5 py-8 md:grid-cols-[1fr_2fr] md:gap-12 md:px-8">
     <Link href={cephe} className="relative block aspect-[16/10] overflow-hidden bg-smoke/30">
-      <Image src={kemer} fill sizes="(max-width:768px) 95vw, 390px" className="object-cover" alt="Atölyede üretilen kabartma motifli kemer" />
+      <Image src={kolon} fill sizes="(max-width:768px) 95vw, 390px" className="object-cover" alt="Taş efektli yivli kolonlar ve spiral başlıklar" />
     </Link>
     <div>
       <p className="eyebrow">Mimari detay · Ataşehir atölyesi</p>

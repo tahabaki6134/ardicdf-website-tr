@@ -5,7 +5,7 @@ export const cephe = "/dis-cephe-dekoratif-elemanlari";
 export const sartname = cephe + "/teknik-sartname";
 export const metraj = cephe + "/sove-metraj-hesaplama";
 const gallery = "/projects/portfolio/historical-thematic-environments/";
-export const kemer = gallery + "white-ornamental-architectural-arch-production-01.png";
+export const kemer = "/projects/portfolio/commercial-brand-installations/historical-thematic-environments-25.jpeg";
 export const motif = gallery + "ornamental-white-column-shaft-relief-01.png";
 export const kolon = gallery + "historical-thematic-environments-04.jpeg";
 export const teklif = (id = "cephe") => "https://www.ardicdf.com/tr/contact?facade=" + encodeURIComponent(id) + "#brief";
@@ -14,7 +14,7 @@ export const whatsapp = (text: string) => "https://wa.me/905436268969?text=" + e
 export function cepheMeta(path: string, title: string, description: string): Metadata {
   const url = siteUrl + path;
   const name = title + " | ARDIÇ";
-  const image = { url: siteUrl + kemer, alt: "Ardıç atölyesinde kabartma detaylı dekoratif giriş kemeri" };
+  const image = { url: siteUrl + kolon, alt: "Ardıç üretimi taş efektli kolonlar ve spiral başlıklar" };
   return {
     title: { absolute: name }, description, alternates: { canonical: url },
     openGraph: { url, title: name, description, locale: "tr_TR", siteName: "Ardıç Design & Fabrication", type: "website", images: [image] },

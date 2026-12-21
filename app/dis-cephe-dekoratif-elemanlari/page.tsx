@@ -19,8 +19,8 @@ export default function Cephe() {
         <div className="mt-6 flex flex-wrap gap-3"><a className="button-primary" href={teklif()}>Cephe teklifi iste →</a><Link className="button-secondary" href={sartname}>Teknik şartname rehberi</Link></div>
       </div>
       <figure>
-        <div className="relative aspect-[5/4] bg-smoke/25"><Image priority src={kemer} fill className="object-contain" sizes="(min-width:1024px) 540px, 95vw" alt="Ardıç’ın kabartma desenli dekoratif giriş kemeri, atölye üretimi" /></div>
-        <figcaption className="mt-3 text-sm leading-6 text-ink/75">Atölyeden örnek · <a className="underline underline-offset-4" href="https://www.ardicdf.com/tr/works/decorative-entrance-arch">Dekoratif giriş kemeri üretimini görün ↗</a></figcaption>
+        <div className="relative aspect-[5/4] bg-smoke/25"><Image priority src={kolon} fill className="object-contain" sizes="(min-width:1024px) 540px, 95vw" alt="Yivli gövdeleri ve spiral başlıklarıyla taş efektli kolonlar" /></div>
+        <figcaption className="mt-3 text-sm leading-6 text-ink/75">Atölyeden örnek · <a className="underline underline-offset-4" href="https://www.ardicdf.com/tr/works/classical-decorative-columns">Dekoratif kolon üretimini görün ↗</a></figcaption>
       </figure>
     </section>
     <nav aria-label="İmalat kalemlerine git" className="my-12 grid gap-x-8 border-y border-ink/20 py-5 md:grid-cols-2">
@@ -46,7 +46,7 @@ export default function Cephe() {
       <p className="eyebrow">Üretim arşivi</p>
       <h2 className="mt-3 font-display text-4xl">Rölyef detayından bitmiş yüzeye</h2>
       <div className="mt-7 grid gap-6 sm:grid-cols-2">
-        {[[motif, "Kolon gövdesinde kabartma deseni", "/works/historical-thematic-environments"], [kolon, "Taş efektli yivli kolonlar ve süslemeli başlıklar", "https://www.ardicdf.com/tr/works/classical-decorative-columns"]].map(([src, label, href]) =>
+        {[[motif, "Kolon gövdesinde kabartma deseni", "/works/historical-thematic-environments"], [kemer, "Mağaza cephesinde dekoratif giriş kemeri montajı", "https://www.ardicdf.com/tr/works/decorative-entrance-arch"]].map(([src, label, href]) =>
           <a key={src} href={href}><div className="relative aspect-[4/3] bg-smoke/30"><Image src={src} alt={label} fill className="object-contain" sizes="(min-width:640px) 46vw, 95vw" /></div><p className="mt-3 font-semibold">{label} ↗</p></a>)}
       </div>
       <p className="mt-6 leading-7">İlgili üretim süreçleri · <Link className="text-link" href="/cnc-strafor-isleme">CNC strafor işleme</Link> · <Link className="text-link" href="/rolyef-ve-mimari-dekor">Mimari rölyef</Link> · <Link className="text-link" href="/works/cnc-manufacturing-processes">Atölye fotoğrafları</Link></p>
