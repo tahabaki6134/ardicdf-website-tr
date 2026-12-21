@@ -6,7 +6,7 @@ import { brand, navigation } from "@/lib/content";
 export function Footer() {
   return (
     <footer className="bg-ink text-porcelain">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_0.8fr_1fr] md:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-28 pt-14 md:grid-cols-[1.2fr_0.8fr_1fr] md:px-8">
         <div>
           <Image
             src="/logo.svg"

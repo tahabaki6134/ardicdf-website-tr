@@ -5,7 +5,7 @@ import { manufacturingOrigins } from "@/lib/manufacturing-site";
 import { SelectedWork } from "@/components/selected-work";
 import { MethodVisual } from "@/components/method-visual";
 import { ProjectDelivery } from "@/components/project-delivery";
-import { getProject, projectHref } from "@/lib/projects";
+import { showcase, showcaseHref } from "@/lib/site-showcase";
 
 export function CostContext({ lang }: { lang: Language }) {
   return <p className="mt-5 max-w-4xl text-sm leading-6 text-ink/70">{lang === "tr"
@@ -51,32 +51,47 @@ export function MethodApplications({ lang }: { lang: Language }) {
 }
 
 export function ManufacturingHome({ lang }: { lang: Language }) {
-  const tr = lang === "tr", hero = getProject("farmasi-boss-trip")!;
+  const tr = lang === "tr", hero = showcase[0];
   return <main>
     <section className="mx-auto grid max-w-[1440px] gap-6 px-5 pb-8 pt-6 md:px-8 md:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-bronze">{tr ? "ARDIÇ · İstanbul’da özel üretim" : "ARDIÇ · Bespoke fabrication in Istanbul"}</p>
-        <h1 className="mt-4 font-display text-[clamp(2.25rem,6.7vw,3.75rem)] leading-[1.07] tracking-tight">{tr ? "Özel üretim." : "Made for your project."}<br /><span className="text-bronze">{tr ? "Projeden montaja." : "Design to installation."}</span></h1>
-        <p className="mt-4 max-w-lg text-base leading-7 text-ink/75 md:mt-6 md:text-lg md:leading-8">{tr ? "Mobilya, cephe elemanları ve özel tasarım ürünleri; doğru malzeme, atölye üretimi ve yerinde montajla tamamlıyoruz." : "Bespoke furniture, facade elements and custom objects, brought together through material expertise, workshop fabrication and installation."}</p>
-        <div className="mt-5 flex flex-wrap gap-3 md:mt-7"><Link href="/contact#brief" className="inline-flex min-h-12 items-center justify-center bg-ink px-4 py-3 text-sm font-semibold text-porcelain transition hover:bg-bronze">{tr ? "Proje gönder" : "Send your project"} →</Link><Link href="#methods" className="inline-flex min-h-12 items-center justify-center border border-ink/25 px-4 py-3 text-sm font-semibold transition hover:bg-white">{tr ? "İmalat yöntemleri" : "Explore methods"}</Link></div>
+        <h1 className="mt-4 font-display text-[clamp(2.25rem,6.7vw,3.75rem)] leading-[1.07] tracking-tight">
+          {tr ? "Sahne dekoru ve mimari cephe imalatı" : "Scenic and architectural fabrication"}
+        </h1>
+        <p className="mt-5 max-w-lg text-lg leading-8 text-ink/75">{tr ? "Ataşehir’deki atölyemizde sahne ve fuar dekorları, büyük ölçekli maketler ve dış cephe elemanları üretiyoruz. Çiziminizi ya da fotoğrafınızı gönderin, ölçü ve montaj kapsamına göre teklif hazırlayalım." : "Our Istanbul workshop builds sets, display props and architectural elements from your drawings."}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="https://www.ardicdf.com/tr/contact#brief" className="button-primary">{tr ? "Proje gönder" : "Send your project"} →</a>
+          <a href="tel:+905436268969" className="button-secondary">{tr ? "Hemen ara" : "Call us"}</a>
+        </div>
+        <p className="mt-4 text-sm"><a href="tel:+905436268969" className="underline underline-offset-4">0543 626 89 69</a> · <a href="#methods" className="underline underline-offset-4">{tr ? "İmalat yöntemleri" : "Methods"}</a></p>
       </div>
-      <Link href={projectHref(hero)} className="group block min-w-0">
-        <figure><div className="relative aspect-square overflow-hidden bg-smoke/30"><Image src={hero.image} alt={hero.alt} fill priority sizes="(min-width: 1024px) 54vw, 100vw" className="object-contain" /></div><figcaption className="flex items-center justify-between gap-3 border-b border-ink/15 py-3 text-xs leading-5 text-ink/70"><span>{hero.title}</span><span aria-hidden="true">↗</span></figcaption></figure>
+      <Link href={showcaseHref(hero, lang)} className="group block min-w-0">
+        <figure><div className="relative aspect-[4/3] overflow-hidden bg-smoke/30"><Image src={hero.image} alt={hero[lang].alt} fill priority sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover" /></div>
+          <figcaption className="flex items-center justify-between gap-3 border-b border-ink/15 py-3 text-sm leading-5 text-ink/70"><span>{hero[lang].title} · {hero[lang].detail}</span><span aria-hidden="true">↗</span></figcaption>
+        </figure>
       </Link>
     </section>
     <section id="methods" className="page-shell border-y border-ink/15">
       <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">{tr ? "8 imalat yöntemi" : "8 manufacturing methods"}</p><h2 className="mt-3 font-display text-3xl md:text-5xl">{tr ? "Projenize uygun malzeme." : "The material for your idea."}</h2></div><Link href={comparePath(lang)} className="text-link">{tr ? "Maliyet ve performansı karşılaştır" : "Compare cost & performance"} →</Link></div>
       <MethodGrid lang={lang} compact /><p className="mt-6 max-w-3xl text-sm leading-6 text-ink/65">{tr ? "Maliyet seviyeleri genel yönlendirmedir. Ölçü, adet, son yüzey ve montaj kapsamına göre teklif hazırlıyoruz." : "Cost levels are a guide. Your dimensions, quantity, finish and installation scope determine the quotation."}</p>
     </section>
-    <SelectedWork lang={lang} all />
+    <SelectedWork lang={lang} />
+    <nav aria-label="Özel üretim alanları" className="mx-auto flex max-w-7xl flex-wrap gap-x-7 gap-y-4 px-5 pb-12 md:px-8">
+      <Link className="text-link" href="/cnc-strafor-isleme">CNC strafor işleme</Link>
+      <Link className="text-link" href="/sahne-fuar-ve-etkinlik-dekoru">Sahne ve fuar dekoru</Link>
+      <Link className="text-link" href="/rolyef-ve-mimari-dekor">Rölyef ve mimari dekor</Link>
+      <Link className="text-link" href="/buyuk-olcekli-3d-baski">Büyük ölçekli 3D baskı</Link>
+      <Link className="text-link" href="/works/farmasi-boss-trip">Farmasi için masaüstü maketler</Link>
+    </nav>
     <ProjectDelivery lang={lang} compact />
-    <section className="page-shell flex flex-wrap items-center justify-between gap-7"><div><p className="eyebrow">{tr ? "Projenizi konuşalım" : "Start with your idea"}</p><h2 className="mt-3 font-display text-3xl md:text-4xl">{tr ? "Bir çizim, fotoğraf veya fikirle başlayın." : "A drawing, a photo or an idea."}</h2><p className="mt-4 max-w-2xl leading-7 text-ink/70">{tr ? "Malzemeyi henüz seçmediyseniz kullanım yerini ve yaklaşık ölçüyü paylaşın; birlikte netleştirelim." : "Share the setting and approximate dimensions. We can help you choose the material and production route."}</p></div><Link href="/contact#brief" className="button-primary">{tr ? "Projem için teklif iste" : "Request a project quote"} →</Link></section>
+    <section className="page-shell flex flex-wrap items-center justify-between gap-7"><div><p className="eyebrow">{tr ? "Projenizi konuşalım" : "Start with your idea"}</p><h2 className="mt-3 font-display text-3xl md:text-4xl">{tr ? "Bir çizim, fotoğraf veya fikirle başlayın." : "A drawing, a photo or an idea."}</h2><p className="mt-4 max-w-2xl leading-7 text-ink/70">{tr ? "Malzemeyi henüz seçmediyseniz kullanım yerini ve yaklaşık ölçüyü paylaşın; birlikte netleştirelim." : "Share the setting and approximate dimensions. We can help you choose the material and production route."}</p></div><Link href="https://www.ardicdf.com/tr/contact#brief" className="button-primary">{tr ? "Projem için teklif iste" : "Request a project quote"} →</Link></section>
   </main>;
 }
 
 export function ManufacturingIndex({ lang }: { lang: Language }) {
   const tr = lang === "tr";
-  return <main><section className="page-shell"><p className="eyebrow">{tr ? "İmalat rehberi" : "Manufacturing guide"}</p><h1 className="mt-4 max-w-4xl font-display text-5xl leading-tight md:text-6xl">{tr ? "İmalat yöntemlerini keşfedin." : "Explore the manufacturing methods."}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-ink/75">{tr ? "Her malzemenin güçlü yanı ve sınırı farklı. Maliyet, detay, dayanım ve son yüzeyi inceleyerek projeniz için seçenekleri daraltın." : "Every material has strengths and limits. Use cost, detail, durability and the delivered surface to narrow down the options for your project."}</p><div className="mt-6 flex flex-wrap gap-3"><Link href={comparePath(lang)} className="button-primary">{tr ? "İki yöntemi karşılaştır" : "Compare two methods"}</Link><Link href="/contact" className="button-secondary">{tr ? "Seçim için destek al" : "Ask for guidance"}</Link></div><MethodGrid lang={lang} /><CostContext lang={lang} /></section><MethodApplications lang={lang} /></main>;
+  return <main><section className="page-shell"><p className="eyebrow">{tr ? "İmalat rehberi" : "Manufacturing guide"}</p><h1 className="mt-4 max-w-4xl font-display text-5xl leading-tight md:text-6xl">{tr ? "İmalat yöntemlerini keşfedin." : "Explore the manufacturing methods."}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-ink/75">{tr ? "Her malzemenin güçlü yanı ve sınırı farklı. Maliyet, detay, dayanım ve son yüzeyi inceleyerek projeniz için seçenekleri daraltın." : "Every material has strengths and limits. Use cost, detail, durability and the delivered surface to narrow down the options for your project."}</p><div className="mt-6 flex flex-wrap gap-3"><Link href={comparePath(lang)} className="button-primary">{tr ? "İki yöntemi karşılaştır" : "Compare two methods"}</Link><Link href="https://www.ardicdf.com/tr/contact#brief" className="button-secondary">{tr ? "Seçim için destek al" : "Ask for guidance"}</Link></div><MethodGrid lang={lang} /><CostContext lang={lang} /></section><MethodApplications lang={lang} /></main>;
 }
 
 export function ManufacturingDetail({ method, lang }: { method: ManufacturingMethod; lang: Language }) {
@@ -94,7 +109,7 @@ export function ManufacturingDetail({ method, lang }: { method: ManufacturingMet
     <nav aria-label={tr ? "Sayfa yolu" : "Breadcrumb"} className="flex flex-wrap gap-2 text-sm text-ink/70"><Link href="/services" className="underline underline-offset-4">{tr ? "İmalat yöntemleri" : "Manufacturing methods"}</Link><span aria-hidden="true">/</span><span>{copy.title}</span></nav>
     <section className="mt-8 grid gap-8 border-b border-ink/15 pb-10 lg:grid-cols-[1.4fr_0.6fr]">
       <div><p className="eyebrow">{copy.costLabel}</p><h1 className="mt-4 max-w-4xl font-display text-5xl leading-tight md:text-6xl">{copy.title}</h1><p className="mt-5 text-xl leading-8">{copy.summary}</p><p className="mt-5 max-w-3xl text-lg leading-8 text-ink/75">{copy.intro}</p></div>
-      <div className="flex flex-col justify-end gap-3"><Link href={`/contact?method=${method.id}#brief`} className="button-primary">{tr ? "Bu yöntemle teklif iste" : "Request a quote for this method"}</Link><Link href={`${comparePath(lang)}?left=${method.id}&right=${method.id === "glass" ? "carbon" : "glass"}`} className="button-secondary">{tr ? "Başka yöntemle karşılaştır" : "Compare another method"}</Link></div>
+      <div className="flex flex-col justify-end gap-3"><Link href={`https://www.ardicdf.com/tr/contact?method=${method.id}#brief`} className="button-primary">{tr ? "Bu yöntemle teklif iste" : "Request a quote for this method"}</Link><Link href={`${comparePath(lang)}?left=${method.id}&right=${method.id === "glass" ? "carbon" : "glass"}`} className="button-secondary">{tr ? "Başka yöntemle karşılaştır" : "Compare another method"}</Link></div>
     </section>
     <section className="mt-8"><MethodVisual id={method.id} lang={lang} detail /></section>
     {copy.processes && <section className="border-b border-ink/15 py-10">
@@ -113,6 +128,6 @@ export function ManufacturingDetail({ method, lang }: { method: ManufacturingMet
     {method.id === "wood" && <ProjectDelivery lang={lang} contained />}
     <section className="my-10 border-l-4 border-bronze bg-white p-6"><h2 className="font-display text-2xl">{tr ? "Seçim yaparken" : "Before choosing"}</h2><ul className="mt-4 list-disc space-y-3 pl-5 leading-7 text-ink/75">{copy.limits.map(limit => <li key={limit}>{limit}</li>)}</ul></section>
     <section><h2 className="font-display text-3xl">{tr ? "Sık sorulan sorular" : "Common questions"}</h2><div className="mt-6 divide-y divide-ink/15 border-y border-ink/15">{copy.faqs.map(faq => <details key={faq.question} className="py-5"><summary className="cursor-pointer text-lg font-semibold leading-7">{faq.question}</summary><p className="mt-4 max-w-4xl leading-8 text-ink/75">{faq.answer}</p></details>)}</div></section>
-    <section className="mt-12 flex flex-wrap items-center justify-between gap-6 bg-ink p-7 text-porcelain md:p-9"><div><h2 className="font-display text-3xl">{tr ? "Ölçüyü ve kullanım yerini paylaşın." : "Share the dimensions and intended use."}</h2><p className="mt-3 max-w-2xl leading-7 text-porcelain/75">{tr ? "Adet, son yüzey, teslim yeri ve varsa çizimle birlikte değerlendirelim. Malzeme kararını henüz vermemiş olabilirsiniz." : "Include quantity, finish, destination and a drawing if available. You do not need to have decided on the material."}</p></div><Link href={`/contact?method=${method.id}#brief`} className="inline-flex min-h-12 items-center bg-porcelain px-6 py-3 font-semibold text-ink hover:bg-white">{tr ? "Teklif iste" : "Request a quote"}</Link></section>
+    <section className="mt-12 flex flex-wrap items-center justify-between gap-6 bg-ink p-7 text-porcelain md:p-9"><div><h2 className="font-display text-3xl">{tr ? "Ölçüyü ve kullanım yerini paylaşın." : "Share the dimensions and intended use."}</h2><p className="mt-3 max-w-2xl leading-7 text-porcelain/75">{tr ? "Adet, son yüzey, teslim yeri ve varsa çizimle birlikte değerlendirelim. Malzeme kararını henüz vermemiş olabilirsiniz." : "Include quantity, finish, destination and a drawing if available. You do not need to have decided on the material."}</p></div><Link href={`https://www.ardicdf.com/tr/contact?method=${method.id}#brief`} className="inline-flex min-h-12 items-center bg-porcelain px-6 py-3 font-semibold text-ink hover:bg-white">{tr ? "Teklif iste" : "Request a quote"}</Link></section>
   </main>;
 }

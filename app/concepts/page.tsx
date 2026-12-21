@@ -40,7 +40,7 @@ export default function ConceptsPage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link
-                href="/contact"
+                href="https://www.ardicdf.com/tr/contact#brief"
                 className="inline-flex border border-ink bg-ink px-6 py-4 text-xs font-semibold uppercase tracking-brand text-porcelain transition hover:border-bronze hover:bg-bronze hover:text-ink"
               >
                 Projenizi Başlatın
@@ -329,7 +329,7 @@ export default function ConceptsPage() {
               konseptlerimizden birini size özel tasarım ve üretim önerisine uyarlayalım.
             </p>
             <Link
-              href="/contact"
+              href="https://www.ardicdf.com/tr/contact#brief"
               className="mt-9 inline-flex w-fit border border-bronze px-6 py-4 text-xs font-semibold uppercase tracking-brand text-porcelain transition hover:bg-bronze hover:text-ink"
             >
               Projenizi Başlatın

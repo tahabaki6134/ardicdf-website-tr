@@ -3,14 +3,12 @@ const whatsappUrl =
 
 export function FloatingWhatsAppButton() {
   return (
-    <a
-      href={whatsappUrl}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Ardıç Design & Fabrication ile WhatsApp üzerinden iletişime geçin"
-      data-track-location="floating"
-      className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full border border-bronze/70 bg-porcelain text-ink shadow-[0_18px_55px_rgba(17,17,17,0.28)] transition duration-300 hover:-translate-y-0.5 hover:border-bronze hover:bg-bronze hover:text-porcelain focus:outline-none focus:ring-2 focus:ring-bronze focus:ring-offset-2 focus:ring-offset-porcelain sm:bottom-7 sm:right-7 sm:h-auto sm:w-auto sm:gap-3 sm:rounded-full sm:px-6 sm:py-4"
-    >
+    <div className="quick-contact" role="group" aria-label="Ardıç ile hızlı iletişim">
+      <a data-track-location="floating" href="tel:+905436268969" aria-label="Ardıç’ı ara 0543 626 89 69">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round"><path d="M4 3h4l2 5-2 2q2 4 6 6l2-2 5 2v4q0 1-2 1C11 21 3 13 3 5q0-2 1-2Z"/></svg>
+        Hemen ara
+      </a>
+      <a href={whatsappUrl} target="_blank" rel="noreferrer" data-track-location="floating">
       <span
         aria-hidden="true"
         className="inline-flex h-6 w-6 items-center justify-center"
@@ -28,9 +26,8 @@ export function FloatingWhatsAppButton() {
           <path d="M8 7.5c.5 4 4.5 8 8.5 8l1-2.2-3-1.3-1.1 1.2a9 9 0 0 1-3.6-3.6L11 8.5l-1.3-3Z" />
         </svg>
       </span>
-      <span className="hidden text-xs font-bold uppercase tracking-[0.2em] sm:inline">
         WhatsApp
-      </span>
-    </a>
+      </a>
+    </div>
   );
 }

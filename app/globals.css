@@ -83,3 +83,16 @@ body {
 img { max-width: 100%; }
 main { min-width: 0; }
 @media (max-width: 639px) { .page-shell { padding-top: 2.5rem; padding-bottom: 2.5rem; } .eyebrow { font-size: 0.6875rem; letter-spacing: 0.12em; } }
+
+.quick-contact { position:fixed; z-index:40; inset-inline-end:1rem; bottom:calc(.8rem + env(safe-area-inset-bottom)); max-width:calc(100vw - 2rem); display:flex; background:#faf8f3; color:#181817; border:1px solid #987850; border-radius:2rem; box-shadow:0 5px 22px #17120c21; }
+.quick-contact a { display:flex; align-items:center; justify-content:center; gap:.45rem; min-height:48px; padding:.65rem 1.15rem; font-size:.85rem; line-height:1.15; text-align:center; font-weight:600; border-radius:2rem; }
+.quick-contact a:first-child { background:#20211e; color:white; }
+.quick-contact a:hover { text-decoration:underline; text-underline-offset:3px; }
+.quick-contact svg { flex-shrink:0; }
+body:has(.selection-bar, #brief:focus-within, #mobile-navigation) .quick-contact { display:none; }
+@media (max-width:639px) {
+  .quick-contact { inset-inline:0; margin-inline:auto; width:fit-content; }
+  .quick-contact a { padding:.6rem .85rem; font-size:.8rem; }
+  body:has(input:focus, select:focus, textarea:focus) .quick-contact { display:none; }
+}
+@media print { .quick-contact { display:none; } }

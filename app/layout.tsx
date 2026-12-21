@@ -65,6 +65,7 @@ const structuredData = {
         "Tematik mekan tasarımı ve üretimi",
         "Heykel üretimi",
         "Mimari dekorasyon",
+        "Dış cephe dekoratif elemanları imalatı",
         "Marka uygulamaları",
         "CNC strafor kesim ve köpük işleme",
         "EPS ve XPS şekillendirme",
@@ -79,6 +80,8 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } :
+    { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
   metadataBase: new URL(siteUrl),
   title: {
     default: `${brand.name} | ${brand.tagline}`,

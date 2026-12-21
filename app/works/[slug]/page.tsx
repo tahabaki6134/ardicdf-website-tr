@@ -132,7 +132,7 @@ export default function PortfolioCategoryPage({ params }: CategoryPageProps) {
                 Benzer bir üretim için ölçü, kullanım alanı ve hedefinizi paylaşın.
               </h2>
               <Link
-                href="/contact"
+                href="https://www.ardicdf.com/tr/contact#brief"
                 className="w-fit border border-bronze px-6 py-4 text-xs font-semibold uppercase tracking-brand transition hover:bg-bronze hover:text-ink"
               >
                 Teklif İsteyin

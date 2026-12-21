@@ -2,11 +2,22 @@
 
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
+import { conversionForHref } from "@/lib/conversion-events";
 
 type EventProperties = Record<string, string | number | boolean>;
 
 export function trackConversion(eventName: string, properties?: EventProperties) {
+  if (navigator.doNotTrack === "1" || "globalPrivacyControl" in navigator && navigator.globalPrivacyControl) return;
   try {
+    if (eventName !== "privacy_click") {
+      const scope = String(properties?.stage || properties?.location || "form");
+      const known = ["header", "footer", "floating", "form", "page", "validation", "verification", "response", "timeout", "network", "file_read"];
+      const context = window.location.pathname.includes("/dis-cephe-dekoratif-elemanlari") ? "facade" : known.includes(scope) ? scope : "page";
+      void fetch("/api/interaction", {
+        method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "origin",
+        headers: { "X-Ardic-Action": eventName, "X-Ardic-Context": context, "X-Ardic-Language": document.documentElement.lang.split("-")[0] }
+      }).catch(() => {});
+    }
     track(eventName, properties);
   } catch {
     // Analytics should never interfere with navigation or form behavior.
@@ -41,42 +52,9 @@ export function ConversionTracking() {
       }
 
       const href = target.getAttribute("href") || "";
-      const text = target.textContent?.trim().replace(/\s+/g, " ").toLowerCase() || "";
       const location = linkLocation(target);
-
-      if (href.startsWith("https://wa.me/")) {
-        trackConversion("whatsapp_click", { location });
-        return;
-      }
-
-      if (href.startsWith("tel:")) {
-        trackConversion("phone_click", { location });
-        return;
-      }
-
-      if (href.startsWith("mailto:")) {
-        trackConversion("email_click", { location });
-        return;
-      }
-
-      if (href === "/privacy" || href.endsWith("/privacy")) {
-        trackConversion("privacy_click", { location });
-        return;
-      }
-
-      if (
-        (href === "/contact" || href.endsWith("/contact")) &&
-        (text.includes("start") ||
-          text.includes("discuss") ||
-          text.includes("conversation") ||
-          text.includes("project") ||
-          text.includes("brief") ||
-          text.includes("proje") ||
-          text.includes("teklif") ||
-          text.includes("konuş"))
-      ) {
-        trackConversion("start_project_click", { location });
-      }
+      const eventName = conversionForHref(href, window.location.href);
+      if (eventName) trackConversion(eventName, { location, language: document.documentElement.lang });
     }
 
     document.addEventListener("click", handleClick);

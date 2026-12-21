@@ -56,7 +56,7 @@ export function ServiceLandingPage({ service }: { service: ServicePage }) {
           <div>
             <p className="max-w-2xl text-lg leading-9 text-ink/70">{service.summary}</p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link href="/contact" className="bg-ink px-6 py-4 text-xs font-semibold uppercase tracking-brand text-porcelain transition hover:bg-bronze hover:text-ink">Teklif İsteyin</Link>
+              <Link href="https://www.ardicdf.com/tr/contact#brief" className="bg-ink px-6 py-4 text-xs font-semibold uppercase tracking-brand text-porcelain transition hover:bg-bronze hover:text-ink">Teklif İsteyin</Link>
               <Link href="/works" className="border border-ink/15 px-6 py-4 text-xs font-semibold uppercase tracking-brand text-ink transition hover:border-bronze hover:text-bronze">Projeleri İnceleyin</Link>
             </div>
           </div>
@@ -131,7 +131,7 @@ export function ServiceLandingPage({ service }: { service: ServicePage }) {
             <p className="text-xs font-semibold uppercase tracking-brand text-bronze">Projenizi Konuşalım</p>
             <h2 className="mt-6 max-w-3xl font-display text-4xl leading-tight md:text-5xl">Ölçüleri, kullanım alanını ve hedeflediğiniz sonucu paylaşın.</h2>
           </div>
-          <Link href="/contact" className="w-fit border border-bronze px-6 py-4 text-xs font-semibold uppercase tracking-brand transition hover:bg-bronze hover:text-ink">Teklif Talebi Oluşturun</Link>
+          <Link href="https://www.ardicdf.com/tr/contact#brief" className="w-fit border border-bronze px-6 py-4 text-xs font-semibold uppercase tracking-brand transition hover:bg-bronze hover:text-ink">Teklif Talebi Oluşturun</Link>
         </div>
       </section>
     </main>

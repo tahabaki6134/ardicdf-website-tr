@@ -37,6 +37,10 @@ export default function PrivacyPage() {
             bilgileri toplar. Gönderilen bilgileri satmaz veya ilgisiz pazarlama sistemlerinde kullanmaz.
           </p>
 
+          <p className="mt-5 text-base leading-7 text-ink/70">
+            Sitede ziyaretleri, iletişim düğmelerine tıklamaları ve formun gönderim sonucunu ölçüyoruz.
+            Bu olay kayıtlarına adınızı, telefonunuzu, mesajınızı veya dosyalarınızı eklemiyoruz.
+          </p>
           <div className="mt-14 grid gap-px bg-ink/10">
             <section className="bg-porcelain p-7 md:p-9">
               <h2 className="font-display text-3xl leading-tight text-ink">
